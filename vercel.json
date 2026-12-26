@@ -1,5 +1,6 @@
 {
   "rewrites": [
+    { "source": "/api/:path*", "destination": "https://api.crazycartus.com/api/:path*" },
     { "source": "/pages/:path*", "destination": "/index.html" },
     { "source": "/collections/:path*", "destination": "/index.html" },
     { "source": "/products/:path*", "destination": "/index.html" },
