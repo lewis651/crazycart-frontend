@@ -32,6 +32,7 @@ const availablePartSlugs = new Set([
   'brake-assembly',
   'accelerator-pedal-assembly',
   'crazy-cart-helmet',
+  'steering-wheel',
 ])
 
 const parts = [
@@ -636,6 +637,34 @@ function HomePage() {
           <span className="benefit-icon"><Icon name="star" /></span>
           <div><h3>1-Year Limited Warranty</h3><p>Manufacturer defects on non-wear parts. Claims handled by CrazyCart.</p></div>
         </article>
+      </section>
+
+      <section className="how-to-order section-pad" aria-labelledby="how-to-order-title">
+        <div className="section-heading">
+          <p className="eyebrow">Simple shopping</p>
+          <h2 id="how-to-order-title">How to order</h2>
+          <p>Getting your CrazyCart is easy—just follow these three steps.</p>
+        </div>
+        <ol className="how-to-order__steps">
+          <li>
+            <span className="how-to-order__number">01</span>
+            <h3>Choose your ride</h3>
+            <p>Browse our carts and parts, then add your picks to the cart.</p>
+          </li>
+          <li>
+            <span className="how-to-order__number">02</span>
+            <h3>Enter your details</h3>
+            <p>Share your delivery information and choose a payment option and method.</p>
+          </li>
+          <li>
+            <span className="how-to-order__number">03</span>
+            <h3>Confirm your order</h3>
+            <p>Submit your order. Our agent will contact you to arrange payment.</p>
+          </li>
+        </ol>
+        <div className="how-to-order__action">
+          <a className="button button--dark" href="/pages/shop">Shop now</a>
+        </div>
       </section>
 
       <section className="featured section-pad">
@@ -1596,7 +1625,6 @@ function WholesalePage() {
         <span className="contact-methods__static"><Icon name="arrow" /> crazycartus@gmail.com</span>
         <a href="https://wa.me/17609759786" target="_blank" rel="noreferrer"><Icon name="arrow" /> WhatsApp</a>
         <a href={tiktokProfileUrl} target="_blank" rel="noreferrer"><Icon name="arrow" /> TikTok</a>
-        <span className="contact-methods__static"><Icon name="arrow" /> +1 (760) 975-9786</span>
       </div>
       <p className="contact-details">2051 W 3rd St, Cleveland, OH 44113</p>
     </ContentPage>

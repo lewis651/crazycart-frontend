@@ -515,6 +515,60 @@
   line-height: 1.55;
 }
 
+.how-to-order {
+  background: #f7f7f7;
+}
+
+.how-to-order .section-heading {
+  margin-bottom: 32px;
+}
+
+.how-to-order__steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.how-to-order__steps li {
+  min-width: 0;
+  padding: 24px;
+  border: 1px solid #e5e5e5;
+  background: #fff;
+}
+
+.how-to-order__number {
+  display: block;
+  margin-bottom: 14px;
+  color: #777;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.how-to-order__steps h3 {
+  margin: 0 0 10px;
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-style: italic;
+}
+
+.how-to-order__steps p {
+  margin: 0;
+  color: #606060;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.how-to-order__action {
+  display: flex;
+  justify-content: center;
+  margin-top: 28px;
+}
+
 .section-pad {
   padding: 82px max(calc((100vw - 1240px) / 2), 5vw);
 }
@@ -2453,6 +2507,15 @@
 
   .benefits {
     padding: 28px 22px;
+  }
+
+  .how-to-order__steps {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .how-to-order__steps li {
+    padding: 20px;
   }
 
   .benefits article {
