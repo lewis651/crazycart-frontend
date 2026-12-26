@@ -33,6 +33,9 @@ const availablePartSlugs = new Set([
   'accelerator-pedal-assembly',
   'crazy-cart-helmet',
   'steering-wheel',
+  'rear-wheel-set',
+  'seat-xl-only',
+  'wheel-hub',
 ])
 
 const parts = [
