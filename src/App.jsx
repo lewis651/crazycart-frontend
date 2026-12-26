@@ -1763,7 +1763,13 @@ function SupportLauncher() {
           <a href="https://wa.me/17609759786" target="_blank" rel="noreferrer">WhatsApp</a>
         </section>
       )}
-      <button className="support-launcher-toggle" type="button" aria-expanded={open} onClick={() => setOpen((value) => !value)}>
+      <button
+        className="support-launcher-toggle"
+        type="button"
+        aria-label={open ? 'Close support options' : 'Open support options'}
+        aria-expanded={open}
+        onClick={() => setOpen((value) => !value)}
+      >
         <span aria-hidden="true">{open ? '×' : '?'}</span>{open ? 'Close support' : 'Need help?'}
       </button>
     </aside>

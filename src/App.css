@@ -1142,6 +1142,11 @@
   padding: 10px 5vw 80px;
 }
 
+.product-gallery,
+.product-info {
+  min-width: 0;
+}
+
 .product-gallery__main {
   overflow: hidden;
   background: #f4f4f4;
@@ -2338,8 +2343,11 @@
   }
 
   .announcement {
+    display: block;
     min-height: 48px;
+    padding: 8px 12px;
     font-size: 11px;
+    line-height: 1.35;
   }
 
   .site-header {
@@ -2463,6 +2471,7 @@
 
   .section-title-row {
     align-items: flex-start;
+    flex-wrap: wrap;
     margin-bottom: 22px;
   }
 
@@ -2687,6 +2696,27 @@
   .cart-item__total {
     grid-column: 2;
     justify-self: end;
+  }
+
+  .checkout-progress {
+    gap: 8px;
+  }
+
+  .checkout-progress li {
+    align-items: flex-start;
+    gap: 6px;
+    font-size: 10px;
+  }
+
+  .checkout-actions {
+    flex-direction: column;
+  }
+
+  .checkout-actions .checkout-next,
+  .checkout-actions .checkout-back {
+    width: 100%;
+    min-width: 0;
+    margin-left: 0;
   }
 
   .checkout-fields,
@@ -3303,7 +3333,45 @@
   }
 
   .support-launcher-toggle {
+    width: 48px;
     min-height: 48px;
-    padding: 0 16px;
+    height: 48px;
+    justify-content: center;
+    padding: 0;
+    font-size: 0;
+  }
+
+  .support-launcher-toggle > span {
+    font-size: 23px;
+  }
+}
+
+@media (max-width: 340px) {
+  .site-header {
+    padding: 0 10px;
+  }
+
+  .header-menu {
+    left: 10px;
+  }
+
+  .header-icon {
+    width: 30px;
+  }
+
+  .brand {
+    width: 100px;
+  }
+
+  .brand img {
+    max-height: 46px;
+  }
+
+  .header-actions {
+    right: 10px;
+  }
+
+  .shop-category-card > div {
+    padding: 14px;
   }
 }
