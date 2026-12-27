@@ -97,12 +97,12 @@ const xlProducts = Array.from({ length: 4 }, (_, index) => createProduct({
   family: 'Crazy Cart XL',
   folder: 'crazy cart xl',
   cartNumber: index + 1,
-  price: 1159.99,
+  price: [900, 900, 1159.99, 999][index],
   details: xlDetails,
   description: 'A full-size drift cart with a powder-coated steel frame, 36V power, a high-torque motor, and a rider-controlled drift bar.',
 }))
 
-const shiftPrices = [1100, 1300, 1200]
+const shiftPrices = [250, 250, 250]
 const shiftProducts = Array.from({ length: 3 }, (_, index) => createProduct({
   name: 'Crazy Cart Shift',
   category: 'crazy-cart-shift',
@@ -114,7 +114,7 @@ const shiftProducts = Array.from({ length: 3 }, (_, index) => createProduct({
   description: 'A compact drift cart with adjustable high- and low-speed settings, a maintenance-free hub motor, and a lightweight frame.',
 }))
 
-const sportPrices = [1719.19, 2200, 2000, 3000, 1900]
+const sportPrices = [620, 700, 799, 3000, 1900]
 const allSportProducts = Array.from({ length: 5 }, (_, index) => createProduct({
   name: 'Crazy Cart Sport',
   category: 'crazy-cart-sport',
@@ -128,18 +128,29 @@ const allSportProducts = Array.from({ length: 5 }, (_, index) => createProduct({
 
 const sportFourMovedToCustomized = {
   ...allSportProducts[3],
-  slug: slugify('customized-crazy-cart-sport-transfer'),
+  name: 'Crazy Cart Sport: Hellcat',
+  slug: slugify('customized-crazy-cart-sport-hellcat'),
   category: 'customized-crazy-carts',
   family: 'Customized Crazy Carts',
-  description: 'Crazy Cart Sport cart 4, moved to the customized collection with its documented specifications.',
+  description: 'A customized Crazy Cart Sport Hellcat design with its documented specifications.',
 }
-const sportProducts = allSportProducts.filter((_, index) => index !== 3)
+const sportFiveMovedToCustomized = {
+  ...allSportProducts[4],
+  name: 'Crazy Cart XL: Monster',
+  slug: slugify('customized-crazy-cart-xl-monster'),
+  category: 'customized-crazy-carts',
+  family: 'Customized Crazy Carts',
+  description: 'A customized Crazy Cart XL Monster design with its documented specifications.',
+}
+const sportProducts = allSportProducts.filter((_, index) => index !== 3 && index !== 4)
 
+const moddedXlPrice = 1159.99 + 100
+const moddedSportPrice = 1719.19 + 100
 const moddedProducts = [
   {
     name: 'Modded Crazy Cart XL',
     source: xlProducts[0],
-    price: xlProducts[0].price + 100,
+    price: moddedSportPrice,
     details: xlDetails.map(([label, value]) => {
       if (label === 'Top speed') return [label, 'Up to 42 mph']
       if (label === 'Age recommendation') return [label, 'Adult riders only; follow local age and safety requirements']
@@ -149,21 +160,9 @@ const moddedProducts = [
     description: 'A performance-tuned XL build with a tested top speed of up to 42 mph.',
   },
   {
-    name: 'Modded Crazy Cart Shift',
-    source: shiftProducts[0],
-    price: shiftProducts[0].price + 100,
-    details: shiftDetails.map(([label, value]) => {
-      if (label === 'Top speed') return [label, '2.5 mph low / 35 mph high']
-      if (label === 'Age recommendation') return [label, 'Adult riders only; follow local age and safety requirements']
-      if (label === 'Motor') return [label, 'Performance-modified motor; power rating not provided']
-      return [label, value]
-    }).concat([['Riding guidance', 'Closed-course use only; wear a helmet and protective gear.']]),
-    description: 'A performance-tuned Shift build with a tested high-speed setting of up to 35 mph.',
-  },
-  {
     name: 'Modded Crazy Cart Sport',
     source: sportProducts[0],
-    price: sportProducts[0].price + 100,
+    price: moddedXlPrice,
     details: sportDetails.map(([label, value]) => {
       if (label === 'Top speed') return [label, 'Up to 38 mph']
       if (label === 'Age recommendation') return [label, 'Adult riders only; follow local age and safety requirements']
@@ -190,11 +189,11 @@ const customizedListings = [
   { name: 'Crazy Cart Sport: Checker', price: 3000 },
   { name: 'Crazy Cart Sport: Supra', price: 2900 },
   { name: 'Crazy Cart Sport: Grinch', price: 3500 },
-  { name: 'Crazy Cart Shift: Lakers', price: 3800 },
-  { name: 'Crazy Cart Shift: Golden State Warriors', price: 3800 },
+  { name: 'Crazy Cart Shift: Lakers', price: 500 },
+  { name: 'Crazy Cart Shift: Golden State Warriors', price: 500 },
   { name: 'Crazy Cart Sport: Doomsday', price: 4000 },
-  { name: 'Crazy Cart XL: BMW M-Sport', price: 3900 },
-  { name: 'Crazy Cart XL: GTA VI', price: 4000 },
+  { name: 'Crazy Cart Sport: BMW M-Sport', price: 3900 },
+  { name: 'Crazy Cart Sport: GTA VI', price: 4000 },
 ]
 const customizedProducts = customizedListings.map((listing, index) => {
   const details = [...sportDetails]
@@ -236,6 +235,7 @@ export const products = [
   ...moddedProducts,
   ...customizedProducts,
   sportFourMovedToCustomized,
+  sportFiveMovedToCustomized,
   ...customizedModdedProducts,
 ]
 
@@ -258,7 +258,7 @@ export const shopCategories = [
   {
     title: 'MODDED CRAZY CARTS',
     slug: 'modded-crazy-carts',
-    description: 'Performance-tuned XL, Shift, and Sport builds.',
+    description: 'Performance-tuned XL and Sport builds.',
   },
   {
     title: 'CUSTOMIZED CRAZY CARTS',

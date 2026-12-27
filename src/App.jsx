@@ -1644,10 +1644,10 @@ function ShippingReturnsPage() {
       <section className="policy-section">
         <h2>Estimated Shipping Times</h2>
         <ul>
-          <li>US &amp; Canada (Economy Sea Freight): 50 business days</li>
-          <li>US &amp; Canada (Express): 5–7 business days (coming soon)</li>
-          <li>Europe: 35–45 business days</li>
-          <li>Australia: 18–25 business days</li>
+          <li>USA: 2–3 business days</li>
+          <li>Europe: 3–5 business days</li>
+          <li>Australia: 3–5 business days</li>
+          <li>Asia: 7 business days</li>
           <li>Russia (to Moscow): 18–25 business days</li>
           <li>New Zealand / Mexico / Serbia / Bosnia &amp; Herzegovina / Albania: Approximately 50 business days after shipment departure</li>
         </ul>
